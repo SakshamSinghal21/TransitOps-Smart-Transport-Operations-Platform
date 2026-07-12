@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransitOps - Sign In</title>
+<style>
+:root {
+  --navy: #1c2333;
+  --navy-dark: #171d2b;
+  --orange: #f5a623;
+  --orange-dark: #e0940f;
+  --blue: #2f6fed;
+  --red: #e0453b;
+  --grey: #8a93a3;
+  --border: #e5e8ee;
+  --bg: #f6f7fb;
+  --text: #1c2333;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+select, input {
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
+}
+.btn-primary {
+  background: var(--orange); color: #fff; border: none; padding: 10px 18px;
+  border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;
+}
+.btn-primary:hover { background: var(--orange-dark); }
+.btn-block { width: 100%; margin-top: 16px; }
+
+/* ---------- Login screen ---------- */
+.login-body { background: var(--navy-dark); margin: 0; }
+.login-wrap { display: flex; min-height: 100vh; }
+.login-side {
+  width: 40%; background: var(--navy); color: #fff; padding: 60px 50px;
+  display: flex; flex-direction: column;
+}
+.login-logo {
+  width: 48px; height: 48px; background: repeating-linear-gradient(45deg, var(--orange), var(--orange) 4px, var(--navy) 4px, var(--navy) 8px);
+  border: 2px solid var(--orange); border-radius: 8px; margin-bottom: 20px;
+}
+.login-side h1 { margin: 0; font-size: 28px; }
+.tagline { color: #9aa3b8; margin-top: 4px; }
+.roles-list { margin-top: 60px; }
+.roles-heading { color: #cfd4e0; font-weight: 600; }
+.roles-list ul { list-style: none; padding: 0; margin-top: 14px; }
+.roles-list li { padding: 6px 0; color: #e3e6ee; }
+.roles-list li::before { content: "● "; color: var(--orange); }
+.login-footer { margin-top: auto; color: #6a7185; font-size: 12px; }
+
+.login-form-side {
+  flex: 1; background: #fff; display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 90px; max-width: 560px;
+}
+.login-form-side h2 { margin: 0 0 4px; }
+.form-sub { color: var(--grey); margin-bottom: 24px; }
+.login-form-side label { display: block; margin-top: 16px; font-size: 12px; text-transform: uppercase; color: var(--grey); }
+.login-form-side input, .login-form-side select { width: 100%; margin-top: 6px; padding: 10px 12px; }
+.remember-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 13px; }
+.remember-label { display: flex; align-items: center; gap: 6px; color: #555; }
+.forgot-link { color: var(--blue); text-decoration: none; }
+.error-box {
+  margin-top: 18px; background: #fdecea; border: 1px solid #f5c2c0; color: var(--red);
+  padding: 12px 16px; border-radius: 8px; font-size: 13px;
+  display: none;
+}
+.access-note { margin-top: 24px; font-size: 12.5px; color: var(--grey); border-top: 1px solid var(--border); padding-top: 16px; }
+.access-note ul { margin: 8px 0 0; padding-left: 18px; }
+.demo-creds { margin-top: 18px; font-size: 12.5px; background: #f6f7fb; border-radius: 8px; padding: 12px 16px; }
+.demo-creds ul { margin: 6px 0 0; padding-left: 18px; }
+
+@media (max-width: 900px) {
+  .login-wrap { flex-direction: column; }
+  .login-side, .login-form-side { width: 100%; padding: 30px; }
+}
+</style>
+</head>
+<body class="login-body">
+  <div class="login-wrap">
+    <div class="login-side">
+      <div class="login-logo"></div>
+      <h1>TransitOps</h1>
+      <p class="tagline">Smart Transport Operations Platform</p>
+
+      <div class="roles-list">
+        <p class="roles-heading">One login, four roles:</p>
+        <ul>
+          <li>Fleet Manager</li>
+          <li>Dispatcher</li>
+          <li>Safety Officer</li>
+          <li>Financial Analyst</li>
+        </ul>
+      </div>
+      <p class="login-footer">TRANSITOPS &copy; 2026 &middot; RBAC ENABLED</p>
+    </div>
+
+    <div class="login-form-side">
+      <h2>Sign in to your account</h2>
+      <p class="form-sub">Enter your credentials to continue</p>
+
+      <form id="login-form" onsubmit="return handleLogin(event)">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="raven.k@transitops.in" required>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+
+        <label>Role (RBAC)</label>
+        <select id="role" required>
+          <option value="fleet_manager">Fleet Manager</option>
+          <option value="dispatcher" selected>Dispatcher</option>
+          <option value="safety_officer">Safety Officer</option>
+          <option value="financial_analyst">Financial Analyst</option>
+        </select>
+
+        <div class="remember-row">
+          <label class="remember-label"><input type="checkbox" id="remember" checked> Remember me</label>
+          <a href="javascript:void(0)" class="forgot-link" onclick="alert('Please contact your administrator to reset your password.')">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block">Sign In</button>
+      </form>
+
+      <div class="error-box" id="error-box">
+        <strong id="error-text"></strong>
+      </div>
+
+      <div class="access-note">
+        <p>Access is scoped by role after login:</p>
+        <ul>
+          <li>Fleet Manager → Fleet, Maintenance</li>
+          <li>Dispatcher → Dashboard, Trips</li>
+          <li>Safety Officer → Drivers, Compliance</li>
+          <li>Financial Analyst → Fuel &amp; Expenses, Analytics</li>
+        </ul>
+      </div>
+
+      <div class="demo-creds">
+        <p><strong>Demo logins</strong> (password: <code>pass123</code>)</p>
+        <ul>
+          <li>meera.f@transitops.in — Fleet Manager</li>
+          <li>raven.k@transitops.in — Dispatcher</li>
+          <li>sanjay.s@transitops.in — Safety Officer</li>
+          <li>anita.a@transitops.in — Financial Analyst</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+<script>
+  // If already logged in, skip straight to the dashboard.
+  if (getSession()) {
+    window.location.href = "dashboard.html";
+  }
+
+  function handleLogin(evt) {
+    evt.preventDefault();
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+
+    const result = attemptLogin(email, password, role);
+    const box = document.getElementById("error-box");
+    const text = document.getElementById("error-text");
+
+    if (!result.ok) {
+      text.textContent = "✕ " + result.error;
+      box.style.display = "block";
+      return false;
+    }
+
+    window.location.href = "dashboard.html";
+    return false;
+  }
+</script>
+</body>
+</html>
